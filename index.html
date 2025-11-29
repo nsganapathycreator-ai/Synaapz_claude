@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synaapz | IT Team Management</title>
+    <!-- Include Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- CRITICAL FIX: Use url_for to link CSS correctly via Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- Main Container for the entire application layout -->
+    <div id="app-container">
+
+        <!-- 1. Left Navigation Sidebar -->
+        <aside id="sidebar">
+            <div id="logo-section">
+                <!-- App Title in Sidebar Header -->
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <nav id="nav-links">
+                <!-- Navigation Items -->
+                <a href="#" class="nav-item active" id="nav-home">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="nav-label">Home</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span class="nav-label">Search</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-data">
+                    <i class="fa-solid fa-database"></i>
+                    <span class="nav-label">Data View</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-tasks">
+                    <i class="fa-solid fa-square-check"></i>
+                    <span class="nav-label">Tasks Table</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-projects">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span class="nav-label">Projects/Kanban</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-notes">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    <span class="nav-label">Knowledge/Notes</span>
+                </a>
+            </nav>
+            <!-- Bottom fixed item: Settings -->
+            <a href="#" class="nav-item nav-settings" id="nav-settings">
+                <i class="fa-solid fa-gear"></i>
+                <span class="nav-label">Settings</span>
+            </a>
+        </aside>
+
+        <!-- Container for Header and Main Content -->
+        <div id="content-area">
+            
+            <!-- 2. Top Header Bar -->
+            <header id="top-bar">
+                <div id="app-title">
+                    <i class="fa-solid fa-brain"></i>
+                    <h1>Synaapz</h1>
+                </div>
+                <!-- This is where future buttons/user profile will go -->
+                <div id="top-bar-actions">
+                    <!-- Future Buttons Here -->
+                </div>
+            </header>
+
+            <!-- 3. Main Content Area -->
+            <main id="main-content">
+                <!-- Content for the selected page will load here -->
+                <h2>Welcome to Synaapz!</h2>
+                <p>This is the initial Home Page content. The layout is ready for dynamic loading.</p>
+                <div style="height: 1000px; padding: 20px; background-color: #f7f9fb; border-radius: 8px;">
+                    <p>Scroll down to test the fixed top bar and sidebar.</p>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- CRITICAL FIX: Use url_for to link JS correctly via Flask -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

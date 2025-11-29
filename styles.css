@@ -1,0 +1,293 @@
+/* --- Global Reset & Variables --- */
+:root {
+    --primary-color: #007bff; /* Enterprise Blue */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --background-light: #f4f6f9; /* Off-white for body */
+    --background-dark: #2c3e50; /* Dark sidebar background */
+    --text-color: #333;
+    --text-light: #ecf0f1;
+    --sidebar-width: 200px;
+    --topbar-height: 60px;
+    --border-radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-y: hidden; /* Prevent body scroll, content-area will scroll */
+}
+
+/* --- App Container (Main Flex Layout) --- */
+#app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- Sidebar (Fixed Navigation) --- */
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+#logo-section {
+    padding: 0 20px 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color); /* Highlight logo */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+#sidebar i.fa-brain {
+    font-size: 32px;
+}
+
+#nav-links {
+    flex-grow: 1; /* Pushes settings to the bottom */
+    padding-top: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item i {
+    font-size: 18px;
+    width: 25px; /* Fixed width for icons */
+}
+
+.nav-label {
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-right: 4px solid white;
+}
+
+.nav-settings {
+    margin-top: auto; /* Ensure settings is at the bottom */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- Content Area (Header + Main) --- */
+#content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    /* Height is 100% of available space */
+}
+
+/* --- Top Bar (Header) --- */
+#top-bar {
+    height: var(--topbar-height);
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    flex-shrink: 0; /* Prevent top bar from shrinking */
+}
+
+#app-title {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+}
+
+#app-title h1 {
+    font-size: 20px;
+    margin-left: 10px;
+    font-weight: 500;
+}
+
+#top-bar i.fa-brain {
+    font-size: 24px;
+}
+
+/* --- Main Content --- */
+#main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; /* Allows content to scroll independently */
+}
+
+#main-content h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+/* --- Placeholder Styles --- */
+
+.page-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 50px;
+    background-color: white;
+    border: 1px dashed #ced4da;
+    border-radius: var(--border-radius);
+    min-height: 400px;
+}
+
+.page-placeholder p {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.page-placeholder i {
+    color: #e9ecef; /* Light gray icon */
+    margin-top: 20px;
+    font-size: 80px !important;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* --- Admin Tab Styling --- */
+
+.admin-tabs {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.admin-tab-button {
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: none;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.admin-tab-button:hover {
+    background-color: #e9ecef;
+}
+
+.admin-tab-button.active {
+    background-color: white;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    font-weight: 600;
+}
+
+/* Column List Items (Drag and Drop) */
+#column-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.settings-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.settings-list-item:hover {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Dragging state */
+.settings-list-item.dragging {
+    opacity: 0.5;
+    background-color: #ffeeb3; /* Light yellow background */
+    transform: scale(1.02);
+}
+
+/* Drag over placeholder */
+.settings-list-item.over {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.settings-list-item-default {
+    background-color: #f8f8ff; /* Light background for default columns */
+    border-left: 5px solid var(--secondary-color);
+}
+
+.column-label {
+    flex-grow: 1;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.handle {
+    font-size: 1.1em;
+}
+
+.delete-button {
+    padding: 8px 15px;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.save-button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1.1em;
+    transition: background-color 0.2s;
+}
+
+.save-button:hover {
+    background-color: #0056b3;
+}
